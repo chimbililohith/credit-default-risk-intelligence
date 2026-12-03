@@ -8,28 +8,6 @@ from pathlib import Path
 
 import time
 
-print("APP STARTED", flush=True)
-
-# --------------------------------
-# LOAD MODEL (CACHED)
-# --------------------------------
-
-@st.cache_resource
-def load_model():
-
-    start = time.time()
-    print("STARTING MODEL LOAD...", flush=True)
-
-    model = joblib.load("credit_risk_model.pkl")
-
-    print(
-        f"MODEL LOADED SUCCESSFULLY IN {time.time() - start:.2f} SECONDS",
-        flush=True
-    )
-
-    return model
-
-model = load_model()
 
 # ============================================================
 # CREDIT DEFAULT RISK ANALYTICS — SINGLE-FILE STREAMLIT APP
@@ -422,7 +400,7 @@ elif page == "Model Results":
         "(test recall 72.11%); 6,602 non-default observations were flagged."
     )
 
-print("STARTING SHAP INITIALIZATION...", flush=True)
+
 # ============================== EXPLAINABILITY =============================
 elif page == "SHAP Explainability":
     st.title("SHAP Explainability")
@@ -488,7 +466,6 @@ elif page == "SHAP Explainability":
         "not the classification threshold and do not change when the threshold changes."
     )
 
-print("SHAP INITIALIZATION COMPLETED", flush=True)
 
 # ================================ PREDICT ==================================
 elif page == "Try the Model":

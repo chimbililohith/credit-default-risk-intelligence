@@ -6,6 +6,16 @@ import shap
 import matplotlib.pyplot as plt
 from pathlib import Path
 
+# --------------------------------
+# LOAD MODEL (CACHED)
+# --------------------------------
+
+@st.cache_resource
+def load_model():
+    return joblib.load("credit_risk_model.pkl")
+
+model = load_model()
+
 # ============================================================
 # CREDIT DEFAULT RISK ANALYTICS — SINGLE-FILE STREAMLIT APP
 # Navigation is implemented with st.sidebar.radio so you only

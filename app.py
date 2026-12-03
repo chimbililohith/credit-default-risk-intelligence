@@ -112,7 +112,14 @@ def load_shap_artifacts():
     return background, None, None
 
 
+path = ROOT / "credit_risk_model.pkl"
+size = path.stat().st_size / 1e6 if path.exists() else 0
+print(f"Model file size: {size:.1f} MB", flush=True)
+
+start = time.time()
 model, threshold, model_features, model_error = load_model_artifact()
+print(f"Model load took {time.time() - start:.1f}s, error: {model_error}", flush=True)
+
 try:
     background, X_explain, global_shap = load_shap_artifacts()
 except Exception as exc:

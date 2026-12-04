@@ -129,7 +129,7 @@ else:
     shap_error = None
 
 features = model_features or FEATURES_DEFAULT
-
+print(f"SHAP files loaded, error: {shap_error}", flush=True)
 
 def show_chart(filename, caption=None, width=None):
     """Display an image from assets/ when it exists."""
@@ -579,3 +579,4 @@ st.caption(
     "Educational portfolio project. Predictions are model estimates and should "
     "not be used as the sole basis for real lending or other consequential decisions."
 )
+print("Script finished", flush=True)
